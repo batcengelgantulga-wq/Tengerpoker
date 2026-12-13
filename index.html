@@ -1,10 +1,4 @@
-♠ ТЭНГЭР ПОКЕР ♥
-Покерын ертөнцөд тавтай морил
 
-Тавтай морил!
-Покерын дүрэм сурч, виртуал чипээр тоглож үзээрэй.
-
-Эхлэх
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -13,31 +7,33 @@
 <title>Тэнгэр Покер</title>
 <style>
 body {
-  background: #071b18;
-  color: white;
-  font-family: Arial;
-  text-align: center;
-  margin: 0;
+  background:#071b18;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  margin:0;
 }
 header {
-  background: #102c26;
-  padding: 30px;
-  color: gold;
+  background:#102c26;
+  padding:25px;
+  color:gold;
 }
-main { padding: 40px 15px; }
 .card {
-  background: #124638;
-  padding: 30px;
-  border-radius: 15px;
-  max-width: 400px;
-  margin: auto;
+  background:#124638;
+  padding:25px;
+  border-radius:15px;
+  max-width:400px;
+  margin:30px auto;
 }
 button {
-  background: gold;
-  padding: 15px 30px;
-  border: none;
-  border-radius: 8px;
+  background:gold;
+  padding:14px 30px;
+  border:0;
+  border-radius:8px;
+  font-size:17px;
+  cursor:pointer;
 }
+#game { display:none; }
 </style>
 </head>
 <body>
@@ -45,12 +41,30 @@ button {
 <h1>♠ ТЭНГЭР ПОКЕР ♥</h1>
 <p>Покерын ертөнцөд тавтай морил</p>
 </header>
-<main>
-<div class="card">
+
+<div class="card" id="welcome">
 <h2>Тавтай морил!</h2>
 <p>Покерын дүрэм сурч, виртуал чипээр тоглоорой.</p>
-<button onclick="alert('Тэнгэр Покерт тавтай морил!')">Эхлэх</button>
+<button onclick="startGame()">Эхлэх</button>
 </div>
-</main>
+
+<div class="card" id="game">
+<h2>Тоглоомын өрөө</h2>
+<p>Виртуал чип: 1000</p>
+<p>Texas Hold'em</p>
+<p>Энд покерын дүрмийг сурч үзээрэй.</p>
+<button onclick="backHome()">Буцах</button>
+</div>
+
+<script>
+function startGame() {
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("game").style.display="block";
+}
+function backHome() {
+ document.getElementById("game").style.display="none";
+ document.getElementById("welcome").style.display="block";
+}
+</script>
 </body>
 </html>
