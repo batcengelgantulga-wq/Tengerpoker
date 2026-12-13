@@ -68,3 +68,128 @@ function backHome() {
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТЭНГЭР ПОКЕР</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101820;color:white;
+ font-family:Arial;text-align:center;
+}
+header{padding:20px;color:gold;font-size:27px;font-weight:bold}
+.table{
+ background:#075b3b;border:12px solid #75451e;
+ border-radius:48%;width:94%;max-width:650px;
+ height:360px;margin:25px auto;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ box-shadow:0 0 25px #000;
+}
+.players{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.player{background:#183d32;padding:12px;border-radius:12px}
+.cards{display:flex;gap:8px;margin:20px}
+.card{
+ background:white;color:black;border-radius:7px;
+ width:48px;height:68px;display:flex;
+ align-items:center;justify-content:center;
+ font-size:22px;font-weight:bold;
+}
+.red{color:red}
+button{
+ background:gold;color:#111;border:0;
+ padding:13px 20px;margin:5px;
+ border-radius:9px;font-weight:bold;font-size:16px;
+}
+input{padding:12px;border-radius:8px;border:0;width:150px}
+#message{color:gold;min-height:24px}
+</style>
+</head>
+<body>
+<header>♠ ТЭНГЭР ПОКЕР ♥</header>
+
+<div id="setup">
+<h3>Покерын ширээнд тавтай морил</h3>
+<input id="name" placeholder="Тоглогчийн нэр">
+<br><br>
+<button onclick="startGame()">ШИРЭЭНД СУУХ</button>
+</div>
+
+<div id="game" hidden>
+<div class="players" id="players"></div>
+<div class="table">
+<h3>ТЭНГЭРИЙН ШИРЭЭ</h3>
+<div id="community" class="cards"></div>
+<p id="message">Тоглоом эхлэхэд бэлэн</p>
+</div>
+<div id="mycards" class="cards"></div>
+<button onclick="deal()">ШИНЭ ГАР</button>
+<button onclick="check()">CHECK</button>
+<button onclick="call()">CALL</button>
+<button onclick="raiseBet()">RAISE</button>
+<button onclick="fold()">FOLD</button>
+<button onclick="resetGame()">БУЦАХ</button>
+</div>
+
+<script>
+let chips=1000;
+let deck=[];
+let hand=[];
+let round=0;
+
+function startGame(){
+ let name=document.getElementById('name').value.trim()||'Тоглогч';
+ document.getElementById('setup').hidden=true;
+ document.getElementById('game').hidden=false;
+ document.getElementById('players').innerHTML=
+ `<div class="player">👤 ${name}<br>💰 ${chips} чип</div>`;
+ deal();
+}
+function makeDeck(){
+ let suits=['♠','♥','♦','♣'];
+ let ranks=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+ deck=[];
+ suits.forEach(s=>ranks.forEach(r=>deck.push({s,r})));
+ deck.sort(()=>Math.random()-.5);
+}
+function draw(){
+ return deck.pop();
+}
+function showCard(c){
+ let red=c.s==='♥'||c.s==='♦';
+ return `<div class="card ${red?'red':''}">${c.r}${c.s}</div>`;
+}
+function deal(){
+ if(chips<=0){document.getElementById('message').textContent='Чип дууссан';return}
+ makeDeck();
+ hand=[draw(),draw()];
+ round=0;
+ document.getElementById('mycards').innerHTML=hand.map(showCard).join('');
+ document.getElementById('community').innerHTML='';
+ document.getElementById('message').textContent='Таны ээлж. Үйлдлээ сонгоно уу.';
+}
+function check(){
+ document.getElementById('message').textContent='CHECK — бооцоо нэмэхгүй.';
+}
+function call(){
+ if(chips>=10){chips-=10;update();document.getElementById('message').textContent='CALL — 10 чип хасагдлаа.'}
+}
+function raiseBet(){
+ if(chips>=20){chips-=20;update();document.getElementById('message').textContent='RAISE — 20 чип хасагдлаа.'}
+}
+function fold(){
+ document.getElementById('message').textContent='FOLD — гар дууслаа. Шинэ гар эхлүүлнэ үү.';
+}
+function update(){
+ let p=document.querySelector('.player');
+ if(p)p.innerHTML='👤 '+(document.getElementById('name').value||'Тоглогч')+'<br>💰 '+chips+' чип';
+}
+function resetGame(){
+ chips=1000;update();deal();
+}
+</script>
+</body>
+</html>
